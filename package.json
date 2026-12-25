@@ -1,0 +1,24 @@
+{
+  "name": "magpie-bili-guard",
+  "version": "0.1.0",
+  "description": "Background watchdog plugin for Magpie that monitors local billion-context (bili) proxy ports and automatically restarts bili when its listener stops responding (ECONNREFUSED).",
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "billion-context",
+    "bili",
+    "watchdog"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lizardon386/magpie-bili-guard.git"
+  },
+  "homepage": "https://github.com/Lizardon386/magpie-bili-guard",
+  "type": "module",
+  "main": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "README.md"
+  ]
+}
