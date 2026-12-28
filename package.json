@@ -1,13 +1,16 @@
 {
   "name": "magpie-bili-guard",
-  "version": "0.1.0",
-  "description": "Background watchdog plugin for Magpie that monitors local billion-context (bili) proxy ports and automatically restarts bili when its listener stops responding (ECONNREFUSED).",
+  "version": "0.2.0",
+  "description": "Unified Magpie plugin for billion-context (bili): process watchdog, Claude Code subagent session isolation, persistent MCP tool routing, and an extensible local traffic-patch runtime.",
   "keywords": [
     "magpie",
     "magpie-plugin",
     "billion-context",
     "bili",
-    "watchdog"
+    "watchdog",
+    "claude-code",
+    "subagent",
+    "acp"
   ],
   "license": "MIT",
   "repository": {
@@ -17,8 +20,27 @@
   "homepage": "https://github.com/Lizardon386/magpie-bili-guard",
   "type": "module",
   "main": "./index.mjs",
+  "bin": {
+    "magpie-bili-guard": "./cli.mjs"
+  },
   "files": [
     "index.mjs",
-    "README.md"
-  ]
+    "cli.mjs",
+    "session-start-hook.mjs",
+    "revert.mjs",
+    "lib/",
+    "patches/",
+    "docs/",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node --check index.mjs && node --check cli.mjs && node --check lib/runtime.mjs && node --check lib/proxy.mjs && node --check patches/claude-subagent-isolation.mjs",
+    "test": "node test/integration.mjs && node test/plugin-lifecycle.mjs && node test/watchdog.mjs && node test/session-start.mjs && node test/revert.mjs",
+    "test:bun": "bun test/integration.mjs && bun test/plugin-lifecycle.mjs && bun test/watchdog.mjs && bun test/session-start.mjs && bun test/revert.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
 }
